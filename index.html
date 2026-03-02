@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Stream your favorite K-Drama, Anime, Movies, and Sitcoms. Discover trending series, new releases, and timeless classics.">
+    <title>StreamVerse — Watch Movies, K-Drama, Anime & More</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <div class="logo" id="logo">
+                <span class="logo-icon">▶</span>
+                <span class="logo-text">Stream<span class="logo-accent">Verse</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-filter="all">Home</a></li>
+                <li><a href="#" class="nav-link" data-filter="movie">Movies</a></li>
+                <li><a href="#" class="nav-link" data-filter="kdrama">K-Drama</a></li>
+                <li><a href="#" class="nav-link" data-filter="anime">Anime</a></li>
+                <li><a href="#" class="nav-link" data-filter="sitcom">Sitcoms</a></li>
+                <li><a href="#" class="nav-link" data-filter="mylist">My List</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-container" id="search-container">
+                <button class="search-toggle" id="search-toggle" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+                <input type="text" class="search-input" id="search-input" placeholder="Search titles, genres..."
+                    autocomplete="off">
+            </div>
+            <div class="user-avatar" id="user-avatar">J</div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero" id="hero">
+        <div class="hero-backdrop" id="hero-backdrop"></div>
+        <div class="hero-gradient"></div>
+        <div class="hero-content" id="hero-content">
+            <span class="hero-badge" id="hero-badge">🔥 Trending Now</span>
+            <h1 class="hero-title" id="hero-title"></h1>
+            <div class="hero-meta" id="hero-meta">
+                <span class="hero-rating"></span>
+                <span class="hero-year"></span>
+                <span class="hero-genre"></span>
+            </div>
+            <p class="hero-description" id="hero-description"></p>
+            <div class="hero-actions">
+                <button class="btn btn-play" id="hero-play-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Play
+                </button>
+                <button class="btn btn-info" id="hero-info-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="16" x2="12" y2="12" />
+                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    More Info
+                </button>
+            </div>
+        </div>
+        <div class="hero-indicators" id="hero-indicators"></div>
+    </section>
+
+    <!-- CONTENT ROWS -->
+    <main class="content" id="content">
+        <!-- Rows will be dynamically injected by JS -->
+    </main>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+            <div class="modal-banner" id="modal-banner">
+                <div class="modal-banner-gradient"></div>
+                <div class="modal-play-container">
+                    <button class="btn btn-play btn-play-large" id="modal-play-btn">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        Play
+                    </button>
+                    <button class="btn btn-icon" id="modal-list-btn" title="Add to My List">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <h2 class="modal-title" id="modal-title"></h2>
+                    <div class="modal-meta" id="modal-meta">
+                        <span class="modal-rating"></span>
+                        <span class="modal-year"></span>
+                        <span class="modal-episodes"></span>
+                    </div>
+                    <p class="modal-description" id="modal-description"></p>
+                    <div class="modal-tags" id="modal-tags"></div>
+                </div>
+                <div class="modal-episodes-section" id="modal-episodes-section">
+                    <h3>Episodes</h3>
+                    <div class="episode-list" id="episode-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO PLAYER MODAL -->
+    <div class="player-overlay" id="player-overlay">
+        <div class="player-container" id="player-container">
+            <button class="player-close" id="player-close" aria-label="Close player">✕</button>
+            <div class="player-header" id="player-header">
+                <span class="player-title" id="player-title"></span>
+            </div>
+            <video class="video-player" id="video-player" controls>
+                <source id="video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="player-no-video" id="player-no-video">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                    <line x1="7" y1="2" x2="7" y2="22" />
+                    <line x1="17" y1="2" x2="17" y2="22" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <line x1="2" y1="7" x2="7" y2="7" />
+                    <line x1="2" y1="17" x2="7" y2="17" />
+                    <line x1="17" y1="17" x2="22" y2="17" />
+                    <line x1="17" y1="7" x2="22" y2="7" />
+                </svg>
+                <p>No video file available</p>
+                <p class="player-hint">Add a video file to the <code>videos/</code> folder and update the show's
+                    <code>video</code> field in <code>app.js</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        <span class="toast-text" id="toast-text"></span>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">▶</span>
+                <span class="logo-text">Stream<span class="logo-accent">Verse</span></span>
+            </div>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Help Center</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 StreamVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

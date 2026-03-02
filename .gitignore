@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node (if using npx serve)
+node_modules/
+
+# Video files (too large for git)
+videos/*.mp4
+videos/*.webm
+videos/*.mkv
+videos/*.avi
+!videos/.gitkeep
