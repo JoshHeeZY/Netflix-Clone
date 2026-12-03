@@ -15,3 +15,8 @@ videos/*.webm
 videos/*.mkv
 videos/*.avi
 !videos/.gitkeep
+
+# Secrets
+.env
+.env.local
+.vercel
