@@ -1,0 +1,13 @@
+{
+  "name": "streamverse",
+  "version": "2.0.0",
+  "private": true,
+  "description": "StreamVerse: discover movies, K-dramas, anime and sitcoms with trailers, where-to-watch info and recommendations (powered by TMDB).",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
